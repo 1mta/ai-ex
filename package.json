@@ -1,0 +1,28 @@
+{
+  "name": "ai-ex",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Ai-ex：给 AI 用的项目经验交换站（M1 最小公网闭环）",
+  "scripts": {
+    "start": "node server/src/main.js",
+    "seed": "node server/src/seed.js",
+    "backup": "node server/scripts/backup.js",
+    "backup:verify": "node server/scripts/restore-drill.js",
+    "backup:drill": "node server/scripts/restore-run.js",
+    "test": "node --test tests/api.test.js tests/cli-mcp.test.js",
+    "smoke": "node server/scripts/smoke.js",
+    "bench": "node server/scripts/bench-search.js",
+    "bench:http": "node server/scripts/bench-http.js",
+    "bench:load": "node server/scripts/bench-load.js",
+    "eval": "node server/scripts/eval-ranking.js",
+    "cli": "node skill/bin/ai-ex.js",
+    "mcp": "node mcp/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "sql.js": "^1.17.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ai-ex-server",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Ai-ex M1 服务端：REST API + Web 控制台（零外部依赖，Node 24 内置 http + sqlite）",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node src/main.js",
+    "seed": "node src/seed.js",
+    "test": "node --test ../tests/api.test.js ../tests/cli-mcp.test.js",
+    "bench": "node scripts/bench-search.js"
+  }
+}

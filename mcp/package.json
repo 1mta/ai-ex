@@ -1,0 +1,10 @@
+{
+  "name": "ai-ex-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Ai-ex MCP Server v0：REST API 的 stdio 薄封装（search_experiences / get_experience / report_reuse / drafts）",
+  "bin": { "ai-ex-mcp": "server.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" }
+}

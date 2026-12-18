@@ -1,0 +1,32 @@
+# Ai-ex systemd 服务模板
+# 1) 放置到 /etc/systemd/system/aiex.service；按实际安装路径修改 User / WorkingDirectory / ExecStart
+# 2) 环境变量写入 /etc/ai-ex/aiex.env（参考 deploy/aiex.env.example，权限 600）
+# 3) systemctl daemon-reload && systemctl enable --now aiex
+# 4) systemctl status aiex / journalctl -u aiex -f
+
+[Unit]
+Description=Ai-ex project experience exchange server
+After=network.target
+
+[Service]
+Type=simple
+User=aiex
+Group=aiex
+WorkingDirectory=/opt/ai-ex
+EnvironmentFile=/etc/ai-ex/aiex.env
+ExecStart=/usr/bin/node server/src/main.js
+Restart=on-failure
+RestartSec=3
+# 与 main.js 优雅关闭超时一致
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+# 基础加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/ai-ex/data /var/backups/ai-ex
+
+[Install]
+WantedBy=multi-user.target

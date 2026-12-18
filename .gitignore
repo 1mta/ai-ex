@@ -1,0 +1,20 @@
+# 分享包 / 构建与依赖
+.trae-html-share-packages/
+node_modules/
+dist/
+build/
+
+# 本地运行数据（SQLite / Skill 本地记录）
+server/data/
+data/
+.ai-ex/
+
+# 环境与密钥
+.env
+.env.*
+*.pem
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log

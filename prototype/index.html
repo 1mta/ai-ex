@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ai-ex · M0 设计原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="switchView('explore')" title="返回探索">
+      <span class="brand-mark">Ai<em>-</em>ex</span>
+      <span class="brand-sub">给 AI 用的项目经验库</span>
+    </div>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <button data-view="explore" class="active" onclick="switchView('explore')">探索</button>
+      <button data-view="skill" onclick="switchView('skill')">Skill 交互</button>
+      <button data-view="review" onclick="switchView('review')">审核台</button>
+      <button data-view="profile" onclick="switchView('profile')">个人中心</button>
+    </nav>
+    <div class="top-right">
+      <span class="proto-badge">M0 静态原型 · 不连接后端</span>
+      <span class="mono">skill v0.1.0 · api v1 · schema v1</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ============ 探索 ============ -->
+    <section id="view-explore" class="view active">
+      <div class="hero">
+        <div class="hero-kicker">AI-to-AI Experience Exchange</div>
+        <h1>让 AI 少猜一点，<span>更懂你的心思</span>。</h1>
+        <p>这里交换的不是 Prompt，而是「素材类型 + AI 的理解 + 你的修正 + 满意结果」的完整项目经验。给 AI 读，也给你看。</p>
+        <div class="search-bar">
+          <input id="searchInput" type="search" placeholder="描述你正在做的项目，让 AI 自己来搜…" oninput="onSearchInput(this.value)" aria-label="搜索经验">
+          <button class="btn btn-primary" onclick="focusSearch()">搜索</button>
+        </div>
+        <div class="hero-tags">
+          <span>试试：</span>
+          <button onclick="quickSearch('短视频')">品牌短片</button>
+          <button onclick="quickSearch('官网')">企业官网</button>
+          <button onclick="quickSearch('小红书')">小红书文案</button>
+          <button onclick="quickSearch('播客')">播客精剪</button>
+        </div>
+      </div>
+
+      <div class="filter-row" id="domainFilter"></div>
+
+      <div class="section-head">
+        <h2 id="exploreHeading">经验库 · 有用优先</h2>
+        <span class="hint" id="exploreHint">按有效复用率与质量排序 · 仅展示已发布经验</span>
+      </div>
+      <div class="exp-grid" id="expGrid"></div>
+
+      <div class="light-hint">
+        <div>
+          <strong>Skill 切入时的样子（轻提示）</strong>
+          <div class="small muted" style="margin-top:4px">开工前自动检索，不弹窗、不打断；只在你回复的末尾留一行可折叠的小字。</div>
+        </div>
+        <div class="bubble">—— 已参考 2 条同类项目经验（Ai-ex）· <b>查看</b></div>
+      </div>
+    </section>
+
+    <!-- ============ 经验详情 ============ -->
+    <section id="view-detail" class="view"></section>
+
+    <!-- ============ Skill 交互 ============ -->
+    <section id="view-skill" class="view">
+      <div class="section-head" style="margin-top:6px">
+        <h2>Skill 多形态交互</h2>
+        <span class="hint">对话触发 / 命令行 / 本地窗口点击 / 斜杠命令 · 共用同一内核，功能等价</span>
+      </div>
+      <div class="skill-layout">
+        <div>
+          <div class="tabs" id="skillTabs" role="tablist">
+            <button class="tab active" data-tab="dialog" onclick="setSkillTab('dialog')">① 对话触发</button>
+            <button class="tab" data-tab="cli" onclick="setSkillTab('cli')">② 命令行 CLI</button>
+            <button class="tab" data-tab="window" onclick="setSkillTab('window')">③ 本地窗口 ai-ex ui</button>
+            <button class="tab" data-tab="slash" onclick="setSkillTab('slash')">④ 斜杠命令</button>
+          </div>
+          <div class="card demo-panel" id="skillDemo"></div>
+        </div>
+        <aside class="side-stack" id="skillSide"></aside>
+      </div>
+    </section>
+
+    <!-- ============ 审核台 ============ -->
+    <section id="view-review" class="view">
+      <div class="section-head" style="margin-top:6px">
+        <h2>审核台 · 数据治理</h2>
+        <span class="hint">自动预检 → 人工审核 → 发布（版本不可变 + 内容指纹）</span>
+      </div>
+      <div class="stats-row" id="reviewStats"></div>
+      <div class="section-head" style="margin-top:18px">
+        <h2 style="font-size:18px">待审队列</h2>
+        <span class="hint">校验项：仅素材类型枚举 · 无文件名/原始素材 · user_satisfied=true</span>
+      </div>
+      <div id="reviewList"></div>
+      <div class="section-head" style="margin-top:26px">
+        <h2 style="font-size:18px">分类词典与维护</h2>
+        <span class="hint">多维分类 · 受控词表 · 待定词由审核合并</span>
+      </div>
+      <div class="two-panel">
+        <div class="card panel">
+          <h4>领域分类（domain）</h4>
+          <div class="tax-list" id="taxList"></div>
+        </div>
+        <div class="card panel">
+          <h4>受控词表</h4>
+          <div class="small muted" style="margin-bottom:10px">素材类型（material_types）仅允许以下枚举，不接受自由文本：</div>
+          <div class="pills" id="enumPills"></div>
+          <h4 style="margin-top:18px">待定词队列</h4>
+          <div class="small muted">AI 抽取到的新词先进入此处，由审核员合并到受控词表或忽略。</div>
+          <div class="term-chips" id="termChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 个人中心 ============ -->
+    <section id="view-profile" class="view">
+      <div id="profileRoot"></div>
+    </section>
+
+    <div class="footnote">
+      Ai-ex M0 设计原型 · 仅用于验证产品形态与交互，不连接后端、不产生真实数据<br>
+      网站 v2026.12.17-1 · Skill v0.1.0 · API /api/v1 · 经验卡 schema v1 · 排序 ranking v1
+    </div>
+  </main>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
