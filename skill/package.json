@@ -1,0 +1,12 @@
+{
+  "name": "ai-ex-skill",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Ai-ex Skill：在 AI 对话中完成检索 / 记录 / 蒸馏 / 确认上传 / 反馈（无本地控制窗口）",
+  "bin": { "ai-ex": "bin/ai-ex.js" },
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node bin/ai-ex.js"
+  }
+}
